@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Full Stack Demo</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 60px; }
+        button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; }
+        #result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+<h1>🚀 Docker Full Stack Demo</h1>
+<button onclick="getCount()">Increase Counter</button>
+<button onclick="checkDB()">Check DB Time</button>
+<div id="result"></div>
+
+<script>
+    async function getCount() {
+      const res = await fetch('/api/count');
+      const data = await res.json();
+      document.getElementById('result').innerText = "Redis Count: " + data.hits;
+    }
+
+    async function checkDB() {
+      const res = await fetch('/api/db');
+      const data = await res.json();
+      document.getElementById('result').innerText = "DB Time: " + data.db_time;
+    }
+</script>
+</body>
+</html>
